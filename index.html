@@ -89,7 +89,7 @@
   <div class="hero">
     <div>
       <h1>Created with purpose.<br>Rooted in faith.<br>Made to inspire.</h1>
-      <p>Photography &amp; film · Your City</p>
+      <p>Photography &amp; film · Toronto</p>
     </div>
     <img src="assets/logo-icon.png" alt="Saeng Collection mark: the character 生 inside a brush circle, with a red seal">
   </div>
@@ -128,7 +128,7 @@
 
   <section id="contact" class="contact" aria-labelledby="contact-h">
     <div class="head"><img src="assets/seal.png" alt=""><h2 id="contact-h">Contact</h2></div>
-    <a class="big" href="mailto:you@example.com">you@example.com</a>
+    <a class="big" href="mailto:tobias.tw.wong@gmail.com">tobias.tw.wong@gmail.com</a>
     <div class="links">
       <a href="https://www.instagram.com/hitobywong/">Instagram</a>
       <a href="https://www.youtube.com/@tobywongphotography2575">YouTube</a>
@@ -147,17 +147,13 @@
   <img alt=""><p></p>
 </dialog>
 
-<script>
-  // ── Edit your photos here. Put image files in a `photos` folder next to this page. ──
-  // Export at about 2000px on the long edge (JPG, ~80% quality) so the page stays fast.
-  const PHOTOS = [
-    { src: "", caption: "Title — Place, 2026" },
-    { src: "", caption: "Title — Place, 2026" },
-    { src: "", caption: "Title — Place, 2025" },
-    { src: "", caption: "Title — Place, 2025" },
-    { src: "", caption: "Title — Place, 2025" },
-    { src: "", caption: "Title — Place, 2024" },
-  ]; // e.g. { src: "photos/morning-light.jpg", caption: "Morning light — Taipei, 2026" }
+<script type="module">
+  // Photos come from photos.json, which add-photos.ps1 builds from the `photos` folder.
+  // Until it exists (or when previewing from a file), grey placeholders show instead.
+  async function loadPhotos() {
+    try { return await (await fetch("photos.json")).json(); }
+    catch { return Array.from({ length: 6 }, () => ({ src: "", caption: "" })); }
+  }
 
   // ── Edit your videos here. `youtube` is the ID after "v=" in a YouTube link. ──
   const REEL = { title: "Sidney & Lilian wedding film", youtube: "YBR1lEDICDY" };
@@ -204,7 +200,7 @@
 
   const viewer = document.getElementById("viewer");
   const photoGrid = document.getElementById("photo-grid");
-  for (const p of PHOTOS) {
+  for (const p of await loadPhotos()) {
     if (!p.src) { photoGrid.insertAdjacentHTML("beforeend", `<div class="empty"></div>`); continue; }
     const btn = document.createElement("button");
     const img = document.createElement("img");
