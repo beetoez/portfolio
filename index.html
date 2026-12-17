@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name — Video & Media</title>
+<meta name="description" content="Portfolio of Your Name: video editing, directing and motion work.">
+<style>
+  :root { --ink:#111; --muted:#6b6b6b; --line:#e6e6e6; --bg:#fff; --accent:#e4572e; }
+  * { box-sizing:border-box; margin:0; }
+  body { font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  a { color:inherit; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:28px 0; }
+  header nav a { margin-left:24px; text-decoration:none; color:var(--muted); }
+  header nav a:hover, header nav a:focus-visible { color:var(--ink); }
+  .logo { font-weight:700; text-decoration:none; letter-spacing:-.01em; }
+  .hero { padding:64px 0 40px; }
+  .hero h1 { font-size:clamp(40px,7vw,84px); line-height:1.02; letter-spacing:-.035em; max-width:14ch; }
+  .hero h1 span { color:var(--accent); }
+  .hero p { color:var(--muted); font-size:20px; max-width:52ch; margin-top:20px; }
+  section { padding:48px 0; border-top:1px solid var(--line); }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.14em; color:var(--muted); margin-bottom:28px; font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:40px 28px; }
+  .video { position:relative; aspect-ratio:16/9; background:#f1f1f1; overflow:hidden; border-radius:6px; }
+  .video button { all:unset; cursor:pointer; position:absolute; inset:0; display:grid; place-items:center; }
+  .video button:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; }
+  .video img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .4s; }
+  .video button:hover img { transform:scale(1.03); }
+  .play { position:relative; width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,.92); display:grid; place-items:center; }
+  .play::after { content:""; border-left:18px solid var(--ink); border-top:11px solid transparent; border-bottom:11px solid transparent; margin-left:5px; }
+  .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .reel .video { border-radius:10px; }
+  .meta { display:flex; justify-content:space-between; gap:12px; margin-top:12px; }
+  .meta h3 { font-size:17px; font-weight:600; }
+  .meta span { color:var(--muted); font-size:15px; white-space:nowrap; }
+  .card p { color:var(--muted); font-size:15px; }
+  .about { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .about ul { list-style:none; padding:0; color:var(--muted); }
+  .about li { padding:6px 0; border-bottom:1px solid var(--line); }
+  .contact a.big { font-size:clamp(28px,4.5vw,48px); font-weight:700; letter-spacing:-.02em; text-decoration-color:var(--accent); text-underline-offset:6px; }
+  .links { margin-top:20px; }
+  .links a { margin-right:20px; color:var(--muted); }
+  footer { padding:40px 0; color:var(--muted); font-size:14px; }
+  @media (max-width:700px) { .about { grid-template-columns:1fr; } header nav a { margin-left:14px; } }
+  @media (prefers-reduced-motion:reduce) { .video img { transition:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#">Your Name</a>
+    <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Video editor &amp; <span>storyteller.</span></h1>
+    <p>I cut commercials, music videos and short documentaries. Based in Your City, working everywhere.</p>
+  </div>
+
+  <section class="reel" aria-labelledby="reel-h">
+    <h2 id="reel-h">Showreel</h2>
+    <div id="reel"></div>
+  </section>
+
+  <section id="work" aria-labelledby="work-h">
+    <h2 id="work-h">Selected work</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <div class="about">
+      <p>Write two or three sentences about yourself here: what you make, who you've worked with, and what you care about in a story.</p>
+      <ul>
+        <li>Editing — Premiere Pro, DaVinci Resolve</li>
+        <li>Color grading</li>
+        <li>Motion graphics — After Effects</li>
+        <li>Sound design</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Contact</h2>
+    <a class="big" href="mailto:you@example.com">you@example.com</a>
+    <div class="links">
+      <a href="https://vimeo.com/">Vimeo</a>
+      <a href="https://youtube.com/">YouTube</a>
+      <a href="https://instagram.com/">Instagram</a>
+      <a href="https://linkedin.com/">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>© <span id="y"></span> Your Name</footer>
+</div>
+
+<script>
+  // ── Edit your videos here. `youtube` is the ID after "v=" in a YouTube link. ──
+  const REEL = { title: "Showreel 2026", youtube: "" };
+  const WORK = [
+    { title: "Project title", client: "Client / brand", year: "2026", role: "Edit, color", youtube: "" },
+    { title: "Project title", client: "Client / brand", year: "2026", role: "Edit", youtube: "" },
+    { title: "Project title", client: "Client / brand", year: "2025", role: "Direction, edit", youtube: "" },
+    { title: "Project title", client: "Client / brand", year: "2025", role: "Motion graphics", youtube: "" },
+  ];
+
+  // Thumbnail first, real player only on click: keeps the page fast with many videos.
+  function player(v) {
+    const box = document.createElement("div");
+    box.className = "video";
+    if (!v.youtube) return box; // empty grey frame until an ID is filled in
+    const id = encodeURIComponent(v.youtube);
+    const btn = document.createElement("button");
+    btn.setAttribute("aria-label", "Play " + v.title);
+    btn.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span>`;
+    btn.onclick = () => {
+      const f = document.createElement("iframe");
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      f.title = v.title;
+      f.allow = "autoplay; encrypted-media; fullscreen";
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+    };
+    box.append(btn);
+    return box;
+  }
+
+  document.getElementById("reel").append(player(REEL));
+  const grid = document.getElementById("grid");
+  for (const w of WORK) {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.append(player(w));
+    card.insertAdjacentHTML("beforeend", `<div class="meta"><h3></h3><span></span></div><p></p>`);
+    card.querySelector("h3").textContent = w.title;
+    card.querySelector(".meta span").textContent = w.year;
+    card.querySelector("p").textContent = `${w.client} · ${w.role}`;
+    grid.append(card);
+  }
+  document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
