@@ -172,7 +172,13 @@
     const id = encodeURIComponent(v.youtube);
     const btn = document.createElement("button");
     btn.setAttribute("aria-label", "Play " + v.title);
-    btn.innerHTML = `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><span class="play"></span>`;
+    btn.innerHTML = `<img alt="" loading="lazy"><span class="play"></span>`;
+    // Ask for the 1280x720 thumbnail. YouTube lacks it for some videos and sends an error or a 120px stand-in, so fall back.
+    const img = btn.querySelector("img");
+    const fallback = () => { img.onload = img.onerror = null; img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+    img.onerror = fallback;
+    img.onload = () => { if (img.naturalWidth <= 120) fallback(); };
+    img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
     btn.onclick = () => {
       const f = document.createElement("iframe");
       f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
