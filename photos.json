@@ -1,42 +1,50 @@
 [
  {
-  "src": "photos/boardwalk-walk.jpg",
+  "src": "photos/01-boardwalk-walk.jpg",
   "caption": "boardwalk walk"
  },
  {
-  "src": "photos/cherry-blossom-family.jpg",
+  "src": "photos/02-cherry-blossom-family.jpg",
   "caption": "cherry blossom family"
  },
  {
-  "src": "photos/cocktails-and-oysters.jpg",
+  "src": "photos/03-cocktails-and-oysters.jpg",
   "caption": "cocktails and oysters"
  },
  {
-  "src": "photos/dance-performance.jpg",
-  "caption": "dance performance"
+  "src": "photos/04-worship-night.jpg",
+  "caption": "worship night"
  },
  {
-  "src": "photos/hakone-station.jpg",
-  "caption": "hakone station"
- },
- {
-  "src": "photos/island-sunset.jpg",
+  "src": "photos/05-island-sunset.jpg",
   "caption": "island sunset"
  },
  {
-  "src": "photos/rainy-alley.jpg",
-  "caption": "rainy alley"
- },
- {
-  "src": "photos/stage-lights.jpg",
+  "src": "photos/06-stage-lights.jpg",
   "caption": "stage lights"
  },
  {
-  "src": "photos/wedding-portrait.jpg",
+  "src": "photos/07-hakone-station.jpg",
+  "caption": "hakone station"
+ },
+ {
+  "src": "photos/08-sunday-service.jpg",
+  "caption": "sunday service"
+ },
+ {
+  "src": "photos/09-wedding-portrait.jpg",
   "caption": "wedding portrait"
  },
  {
-  "src": "photos/worship-night.jpg",
-  "caption": "worship night"
+  "src": "photos/10-rainy-alley.jpg",
+  "caption": "rainy alley"
+ },
+ {
+  "src": "photos/11-dance-performance.jpg",
+  "caption": "dance performance"
+ },
+ {
+  "src": "photos/12-church-lawn.jpg",
+  "caption": "church lawn"
  }
 ]

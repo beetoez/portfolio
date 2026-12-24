@@ -9,8 +9,8 @@ $files = Get-ChildItem photos -File -ErrorAction SilentlyContinue |
 if (-not $files) { Write-Error "No images found. Put .jpg/.png/.webp files in the photos folder."; exit 1 }
 
 $list = @($files | ForEach-Object {
-  # Caption = file name without extension, dashes/underscores as spaces ("morning-light.jpg" -> "morning light")
-  [pscustomobject]@{ src = "photos/" + [uri]::EscapeDataString($_.Name); caption = ($_.BaseName -replace '[-_]+', ' ') }
+  # A leading number sets the order only ("01-"). Caption = the rest of the file name, dashes/underscores as spaces ("morning-light.jpg" -> "morning light")
+  [pscustomobject]@{ src = "photos/" + [uri]::EscapeDataString($_.Name); caption = ($_.BaseName -replace '^\d+-', '' -replace '[-_]+', ' ') }
 })
 [IO.File]::WriteAllText("$PSScriptRoot\photos.json", (ConvertTo-Json -InputObject $list), (New-Object Text.UTF8Encoding $false))
 Write-Host "photos.json: $($list.Count) photos"
